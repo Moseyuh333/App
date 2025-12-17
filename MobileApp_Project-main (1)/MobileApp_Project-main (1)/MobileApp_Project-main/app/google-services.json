@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "407652235319",
+    "project_id": "engapp-8ecf5",
+    "storage_bucket": "engapp-8ecf5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:407652235319:android:49e4db42ddc439be6ce7b2",
+        "android_client_info": {
+          "package_name": "com.example.engapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "407652235319-3n2vhkql4l7p6dbq9dsn8k22967kcpd5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.engapp",
+            "certificate_hash": "c49e05ec9140c3e8c3647713cfd49c0ed235f6ef"
+          }
+        },
+        {
+          "client_id": "407652235319-m6ujmb4psd7n6df3edci4u5k6635vn8m.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.engapp",
+            "certificate_hash": "ec402db28cd1f6e53444948c35679b118e296f38"
+          }
+        },
+        {
+          "client_id": "407652235319-fg8ttkbd0q7ec9uabmk681u0kuhhms1g.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBu7pvTq8LB2VRi-2s-WVFEZ1effL0sqOo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "407652235319-fg8ttkbd0q7ec9uabmk681u0kuhhms1g.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
