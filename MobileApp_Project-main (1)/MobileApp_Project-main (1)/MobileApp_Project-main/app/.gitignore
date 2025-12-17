@@ -1,1 +1,9 @@
 /build
+
+# Firebase & Google Services
+google-services.json
+
+# Build outputs
+*.apk
+*.aab
+output.json

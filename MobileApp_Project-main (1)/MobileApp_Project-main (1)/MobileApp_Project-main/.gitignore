@@ -13,3 +13,29 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Firebase & Google Services - API Keys
+google-services.json
+app/google-services.json
+**/google-services.json
+
+# Keystore files
+*.jks
+*.keystore
+keystore.properties
+key.properties
+
+# API Keys & Secrets
+apikey.properties
+secrets.properties
+api_keys.xml
+
+# Build outputs
+*.apk
+*.aab
+*.ap_
+output.json
+
+# Signing files
+signing.properties
+
