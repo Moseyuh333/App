@@ -1,8 +1,10 @@
 package com.example.engapp;
 
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
 import android.view.View;
+import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -14,11 +16,14 @@ import java.util.Locale;
 public class VocabularyDetailActivity extends AppCompatActivity {
     private TextView tvTerm, tvType, tvPronunciation, tvDefinition, tvExample, tvCategory;
     private ImageButton btnSpeak;
+    private Button btnMarkAsLearned;
     private ImageView ivVocabImage;
     private androidx.cardview.widget.CardView cardImageDetail;
     private TextToSpeech textToSpeech;
     private String term, pronunciation;
     private boolean ttsReady = false;
+    private XPManager xpManager;
+    private boolean isAlreadyLearned = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,8 +38,12 @@ public class VocabularyDetailActivity extends AppCompatActivity {
         tvExample = findViewById(R.id.tvExampleDetail);
         tvCategory = findViewById(R.id.tvCategoryDetail);
         btnSpeak = findViewById(R.id.btnSpeak);
+        btnMarkAsLearned = findViewById(R.id.btnMarkAsLearned);
         ivVocabImage = findViewById(R.id.ivVocabImageDetail);
         cardImageDetail = findViewById(R.id.cardImageDetail);
+
+        // Initialize XPManager
+        xpManager = XPManager.getInstance(this);
 
         // Lấy dữ liệu từ Intent
         term = getIntent().getStringExtra("term");
@@ -75,6 +84,43 @@ public class VocabularyDetailActivity extends AppCompatActivity {
 
         // Xử lý nút Speak
         btnSpeak.setOnClickListener(v -> speakWord());
+
+        // Check if word was already learned
+        checkIfAlreadyLearned();
+
+        // Xử lý nút Mark as Learned
+        btnMarkAsLearned.setOnClickListener(v -> markAsLearned());
+    }
+
+    private void checkIfAlreadyLearned() {
+        SharedPreferences prefs = getSharedPreferences("VocabularyProgress", MODE_PRIVATE);
+        isAlreadyLearned = prefs.getBoolean("learned_" + term, false);
+
+        if (isAlreadyLearned) {
+            btnMarkAsLearned.setText("✓ Already Learned");
+            btnMarkAsLearned.setEnabled(false);
+            btnMarkAsLearned.setAlpha(0.5f);
+        }
+    }
+
+    private void markAsLearned() {
+        if (!isAlreadyLearned) {
+            // Save to SharedPreferences
+            SharedPreferences prefs = getSharedPreferences("VocabularyProgress", MODE_PRIVATE);
+            prefs.edit().putBoolean("learned_" + term, true).apply();
+
+            // Award XP and update progress
+            xpManager.awardVocabularyXP();
+
+            // Update button state
+            isAlreadyLearned = true;
+            btnMarkAsLearned.setText("✓ Already Learned");
+            btnMarkAsLearned.setEnabled(false);
+            btnMarkAsLearned.setAlpha(0.5f);
+
+            // Show success message
+            Toast.makeText(this, "✓ Vocabulary learned! +5 XP earned", Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void initTextToSpeech() {

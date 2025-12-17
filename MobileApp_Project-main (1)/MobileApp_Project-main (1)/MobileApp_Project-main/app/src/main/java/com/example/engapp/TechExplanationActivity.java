@@ -152,6 +152,15 @@ public class TechExplanationActivity extends AppCompatActivity {
         // Award XP for completing tech explanation (+50 XP)
         XPManager xpManager = XPManager.getInstance(this);
         xpManager.awardTechExplanationXP();
+
+        // Update category progress based on question topic
+        String topic = currentQuestion.getTopic();
+        if (topic != null && !topic.isEmpty()) {
+            // Map topics to categories
+            String category = mapTopicToCategory(topic);
+            xpManager.updateCategoryProgress(category, 5);
+        }
+
         android.widget.Toast.makeText(this, "+50 XP for tech explanation! 💡", android.widget.Toast.LENGTH_SHORT).show();
 
         // Scroll to show results
@@ -166,6 +175,37 @@ public class TechExplanationActivity extends AppCompatActivity {
             cardSampleAnswer.setVisibility(View.VISIBLE);
             btnShowSample.setText("Hide Sample Answer");
         }
+    }
+
+    /**
+     * Map tech question topics to progress categories
+     */
+    private String mapTopicToCategory(String topic) {
+        String topicLower = topic.toLowerCase();
+
+        // Backend related
+        if (topicLower.contains("api") || topicLower.contains("rest") ||
+            topicLower.contains("database") || topicLower.contains("sql") ||
+            topicLower.contains("server") || topicLower.contains("backend")) {
+            return "backend";
+        }
+
+        // System Design related
+        if (topicLower.contains("microservice") || topicLower.contains("architecture") ||
+            topicLower.contains("scalability") || topicLower.contains("cache") ||
+            topicLower.contains("load balancing") || topicLower.contains("system design")) {
+            return "system design";
+        }
+
+        // DevOps related
+        if (topicLower.contains("docker") || topicLower.contains("kubernetes") ||
+            topicLower.contains("ci/cd") || topicLower.contains("deployment") ||
+            topicLower.contains("devops") || topicLower.contains("cloud")) {
+            return "devops";
+        }
+
+        // Default to backend
+        return "backend";
     }
 }
 

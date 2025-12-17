@@ -23,6 +23,7 @@ public class UserXP {
 
     // XP rewards for different activities
     public static final int XP_WATCH_VIDEO = 10;
+    public static final int XP_LEARN_VOCABULARY = 5;
     public static final int XP_COMPLETE_QUIZ = 20;
     public static final int XP_COMPLETE_SCENARIO = 30;
     public static final int XP_TECH_EXPLANATION = 50;

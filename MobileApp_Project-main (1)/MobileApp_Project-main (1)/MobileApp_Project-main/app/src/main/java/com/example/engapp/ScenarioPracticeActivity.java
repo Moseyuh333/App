@@ -149,6 +149,7 @@ public class ScenarioPracticeActivity extends AppCompatActivity {
         // Award XP for completing scenario (+30 XP)
         XPManager xpManager = XPManager.getInstance(this);
         xpManager.awardScenarioXP();
+        xpManager.updateCategoryProgress("interview", 3);
         Toast.makeText(this, "+30 XP for completing scenario! 🎭", Toast.LENGTH_SHORT).show();
 
         // Disable all radio buttons after submission

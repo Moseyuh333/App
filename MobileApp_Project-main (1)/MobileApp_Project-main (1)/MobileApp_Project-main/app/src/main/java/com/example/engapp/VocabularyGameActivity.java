@@ -404,6 +404,7 @@ public class VocabularyGameActivity extends AppCompatActivity {
         // Award XP for completing quiz (+20 XP)
         XPManager xpManager = XPManager.getInstance(this);
         xpManager.awardQuizXP();
+        xpManager.updateCategoryProgress("vocabulary", 3);
 
         Toast.makeText(this, "Game Over! Score: " + score + "/" + (totalQuestions * 10) + " (+20 XP) ✅", Toast.LENGTH_LONG).show();
         finish();

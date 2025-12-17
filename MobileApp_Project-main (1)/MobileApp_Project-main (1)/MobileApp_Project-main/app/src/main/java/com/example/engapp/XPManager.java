@@ -209,6 +209,17 @@ public class XPManager {
     }
 
     /**
+     * Award XP for learning a vocabulary word
+     */
+    public void awardVocabularyXP() {
+        awardXP(UserXP.XP_LEARN_VOCABULARY, "vocabulary");
+        learningProgress.incrementVocabularyLearned();
+        learningProgress.updateProgress("vocabulary", 1);
+        studyStreak.recordStudy();
+        saveUserData();
+    }
+
+    /**
      * Award XP for completing a quiz
      */
     public void awardQuizXP() {

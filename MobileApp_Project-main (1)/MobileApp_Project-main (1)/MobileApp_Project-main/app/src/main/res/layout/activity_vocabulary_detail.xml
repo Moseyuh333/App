@@ -158,6 +158,19 @@
 
         </androidx.cardview.widget.CardView>
 
+        <!-- Mark as Learned Button -->
+        <Button
+            android:id="@+id/btnMarkAsLearned"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="✓ Mark as Learned (+5 XP)"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:background="@drawable/button_background"
+            android:textColor="@android:color/white"
+            android:padding="16dp"
+            android:layout_marginTop="16dp"/>
+
     </LinearLayout>
 
 </ScrollView>

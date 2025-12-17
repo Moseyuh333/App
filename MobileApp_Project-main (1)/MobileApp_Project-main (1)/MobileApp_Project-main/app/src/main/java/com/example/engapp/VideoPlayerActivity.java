@@ -146,6 +146,13 @@ public class VideoPlayerActivity extends AppCompatActivity {
             xpAwarded = true;
             XPManager xpManager = XPManager.getInstance(this);
             xpManager.awardVideoXP();
+
+            // Update category progress based on video category
+            String category = getIntent().getStringExtra("category");
+            if (category != null && !category.isEmpty()) {
+                xpManager.updateCategoryProgress(category.toLowerCase(), 2);
+            }
+
             Toast.makeText(this, "+10 XP for watching video! 🎬", Toast.LENGTH_SHORT).show();
         }
     }
